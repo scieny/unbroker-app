@@ -9,7 +9,7 @@ const PORT = parseInt(process.env.PORT || "3000", 10);
 const XPORT = 10086;
 const UUID = process.env.UUID || "";
 const WS_PATH = process.env.WS_PATH || "/ws";
-const BIN = path.join(__dirname, "xray");
+const BIN = "/tmp/xray";
 const XRAY_URL = "https://github.com/XTLS/Xray-core/releases/download/v25.8.3/Xray-linux-64.zip";
 
 const server = http.createServer((req, res) => {
@@ -64,7 +64,7 @@ async function main() {
       streamSettings: { network: "ws", wsSettings: { path: WS_PATH } } }],
     outbounds: [{ protocol: "freedom" }]
   };
-  const cfgPath = path.join(__dirname, "config.run.json");
+  const cfgPath = "/tmp/config.run.json";
   fs.writeFileSync(cfgPath, JSON.stringify(cfg));
   const child = spawn(BIN, ["run", "-config", cfgPath], { stdio: "inherit" });
   child.on("exit", () => setTimeout(() => main().catch(() => {}), 3000));
